@@ -10,24 +10,24 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 @RequiredArgsConstructor
-@RequestMapping("/users")
+@RequestMapping("/user")
 public class UserController {
 
     private final UserService userService;
 
     @GetMapping("/signup")
     public String signupForm() {
-        return "users/signup";
+        return "user/signup";
     }
 
-    @PostMapping("/signup")
-    public String signup(UserEntity user) {
-        userService.join(user);
-        return "redirect:/users/login";
-    }
+//    @PostMapping("/signup")
+//    public String signup(UserEntity user) {
+//        userService.join(user);
+//        return "redirect:/user/login";
+//    }
 
     @GetMapping("/login")
     public String loginForm() {
-        return "users/login";
+        return "user/login";
     }
 }

@@ -17,7 +17,7 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable()) // 초기 개발 단계 편의를 위한 CSRF 비활성화
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/user/signup", "/css/**", "/js/**").permitAll() // 가입 경로는 허용
+                        .requestMatchers("/user/login", "/user/signup", "/css/**", "/js/**").permitAll() // 가입 경로는 허용
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
