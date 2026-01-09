@@ -16,9 +16,11 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(csrf -> csrf.disable()) // 초기 개발 단계 편의를 위한 CSRF 비활성화
+                .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/user/login", "/user/signup", "/css/**", "/js/**").permitAll() // 가입 경로는 허용
+                        // 아래 경로들은 로그인 없이도 접근할 수 있도록 설정
+                        .requestMatchers("/", "/user/signup", "/user/login", "/user/check-username", "/user/check-nickname").permitAll()
+                        .requestMatchers("/css/**", "/js/**", "/images/**", "/favicon.ico", "/api/member/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form

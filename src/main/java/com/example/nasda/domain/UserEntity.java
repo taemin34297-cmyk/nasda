@@ -44,4 +44,8 @@ public class UserEntity {
     @CreationTimestamp
     @Column(updatable = false)
     private LocalDateTime createdAt;
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
 }
